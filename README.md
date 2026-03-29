@@ -1,107 +1,107 @@
-# 🎨 Snip Manager
+# Snip Manager
 
-A beautiful, modern code snippet manager with VS Code-like editing experience. Organize, format, and manage your code snippets with style.
+A fast, keyboard-friendly code snippet manager built on Monaco Editor. Store, search, format, and version your snippets — all locally in the browser.
 
-![Snip Manager](https://img.shields.io/badge/React-18-blue?style=flat-square&logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue?style=flat-square&logo=typescript)
-![Vite](https://img.shields.io/badge/Vite-6.0-purple?style=flat-square&logo=vite)
-![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178c6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-646cff?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-10b981?style=flat-square)
 
-## ✨ Features
+## Features
 
-- **VS Code Editor** - Monaco Editor integration with full syntax highlighting
-- **Language Support** - JavaScript, TypeScript, Python, Java, C++, HTML, CSS, SQL, and more
-- **Code Formatting** - Built-in Prettier support for clean, consistent code
-- **Version History** - Track changes with automatic version snapshots
-- **Smart Search** - Find snippets instantly by title, tags, or content
-- **Tag System** - Organize snippets with custom tags
-- **Export/Import** - Save snippets as files or JSON for backup
-- **Language Colors** - Visual language indicators inspired by VS Code
-- **Beautiful UI** - Modern dark theme with smooth animations and gradients
+- **Monaco Editor** — the same editor that powers VS Code, with syntax highlighting, IntelliSense, and ligature support
+- **18+ languages** — JavaScript, TypeScript, Python, Java, C++, C#, Go, Rust, HTML, CSS, JSON, SQL, YAML, and more
+- **Prettier formatting** — one-click auto-format for JS/TS/HTML/CSS/JSON/Markdown/YAML
+- **Version history** — every save creates a snapshot; restore any previous version instantly
+- **Persistent storage** — snippets survive page refreshes via `localStorage`
+- **Smart search** — filter by title, code content, tags, or language
+- **Sort & filter** — sort by last modified, date created, or title A–Z; filter to starred only
+- **Tag system** — inline tag editor with keyboard-driven input
+- **Favorites** — star snippets for quick access
+- **Export** — download a snippet as a source file, or export your entire library as JSON
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
 npm run dev
-
-# Build for production
-npm run build
 ```
 
-## 🛠️ Tech Stack
+Open [http://localhost:5173](http://localhost:5173).
 
-- **Framework:** React 18 + TypeScript
-- **Styling:** Tailwind CSS
-- **Editor:** Monaco Editor (VS Code)
-- **Formatting:** Prettier
-- **Icons:** Lucide React
-- **Notifications:** React Hot Toast
-- **Animations:** Framer Motion
-- **Build Tool:** Vite
+```bash
+npm run build   # production build
+npm run lint    # ESLint
+```
 
-## 📝 Usage
+## Tech Stack
 
-1. **Create Snippet** - Click the `+` button to create a new code snippet
-2. **Edit Code** - Use the Monaco editor with full syntax highlighting
-3. **Add Metadata** - Set title, description, language, and tags
-4. **Format Code** - Click the sparkle icon to auto-format with Prettier
-5. **Save Changes** - Your snippets are saved with version history
-6. **Search & Filter** - Use the search bar to find snippets quickly
-7. **Export** - Download snippets as individual files or export all as JSON
+| Layer | Library |
+|---|---|
+| Framework | React 19 + TypeScript |
+| Build | Vite 6 |
+| Styling | Tailwind CSS 3 |
+| Editor | Monaco Editor (`@monaco-editor/react`) |
+| Formatting | Prettier 3 (standalone, browser) |
+| Icons | Lucide React |
+| Toasts | React Hot Toast |
+| Date formatting | date-fns |
+| IDs | uuid |
 
-## 🎯 Key Features Explained
-
-### Monaco Editor Integration
-Experience the same powerful editing features as VS Code, including IntelliSense, syntax highlighting, and keyboard shortcuts.
-
-### Version History
-Every time you save a snippet, a new version is created. Compare versions and restore previous states easily.
-
-### Language-Specific Colors
-Each programming language has a unique color indicator, making it easy to identify snippet types at a glance.
-
-### Smart Organization
-Use tags to categorize snippets and the search function to filter by title, content, or tags.
-
-## 📦 Project Structure
+## Project Structure
 
 ```
 src/
-├── components/       # React components
-│   ├── Dashboard/   # Main dashboard views
-│   ├── Editor/      # Monaco editor wrapper
-│   └── SnippetList/ # Sidebar snippet list
-├── context/         # React context (state management)
-├── types/           # TypeScript interfaces
-└── utils/           # Helper functions
+├── components/
+│   ├── Dashboard/
+│   │   ├── index.tsx          # Layout composition
+│   │   └── SnippetDetail.tsx  # Editor + toolbar + version history
+│   ├── Editor/
+│   │   └── CodeEditor.tsx     # Monaco wrapper
+│   ├── SnippetList/
+│   │   └── SnippetList.tsx    # Sidebar: search, sort, filter, cards
+│   ├── Layout.tsx             # App shell + top bar
+│   └── SnipLogo.tsx           # SVG logo component
+├── context/
+│   └── SnippetContext.tsx     # Global state + localStorage persistence
+├── types/
+│   └── index.ts               # Snippet, SnippetVersion, SortOption
+└── utils/
+    ├── cn.ts                  # clsx + tailwind-merge helper
+    └── languageColors.ts      # Language → color map
+public/
+├── logo.svg                   # Favicon
+└── splash.css                 # Pre-render loading screen styles
 ```
 
-## 🌟 Screenshots
+## Usage
 
-*Coming soon - Beautiful UI with dark theme and purple/pink gradients*
+1. **New snippet** — click `+` in the sidebar or use the button in the empty state
+2. **Edit** — type in the Monaco editor; an "Unsaved changes" badge appears
+3. **Format** — click **Format** in the toolbar to run Prettier
+4. **Save** — click **Save*** to commit; a new version snapshot is created if the code changed
+5. **Version history** — click **History** to see all versions; click **Restore** on any past version
+6. **Search** — type in the search box to filter by title, content, tags, or language
+7. **Star** — click the star icon on any card or in the detail toolbar
+8. **Export** — **Export** in the toolbar downloads the current snippet as a source file; **Export All** in the top bar downloads your full library as JSON
 
-## 🤝 Contributing
+## Roadmap
 
-Contributions are welcome! Feel free to open issues or submit pull requests.
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
-## 🔮 Future Enhancements
-
-- [x] Version history with diff viewer
-- [x] Export/Import functionality
-- [ ] Cloud sync support
-- [ ] Snippet sharing
-- [ ] Code execution preview
-- [ ] Custom themes
+- [x] Monaco Editor with syntax highlighting
+- [x] Prettier auto-formatting
+- [x] Version history with restore
+- [x] localStorage persistence
+- [x] Search, sort, and filter
+- [x] Favorites / starring
+- [x] Per-snippet file export + full JSON export
+- [x] Custom app logo + loading screen
+- [ ] Import JSON backup
+- [ ] Snippet sharing via URL
+- [ ] Cloud sync
 - [ ] Keyboard shortcuts panel
+- [ ] Code execution preview
 
----
+## License
 
-Made with ❤️ using React & TypeScript
+MIT

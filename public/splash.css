@@ -7,12 +7,8 @@
   align-items: center;
   justify-content: center;
   gap: 20px;
-  background: #0d1117;
+  background: #080d18;
   transition: opacity 0.4s ease, visibility 0.4s ease;
-}
-
-html:not(.dark) #splash {
-  background: #f3f4f8;
 }
 
 #splash.hidden {
@@ -23,7 +19,7 @@ html:not(.dark) #splash {
 
 .splash-logo {
   animation: splash-pulse 1.6s ease-in-out infinite;
-  filter: drop-shadow(0 0 18px rgba(139, 92, 246, 0.55));
+  filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.5));
 }
 
 .splash-wordmark {
@@ -31,7 +27,7 @@ html:not(.dark) #splash {
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.3px;
-  background: linear-gradient(135deg, #8b5cf6, #c026d3);
+  background: linear-gradient(135deg, #10b981, #06b6d4);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -46,7 +42,7 @@ html:not(.dark) #splash {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #8b5cf6, #c026d3);
+  background: linear-gradient(135deg, #10b981, #06b6d4);
   animation: splash-dot 1.2s ease-in-out infinite;
 }
 
@@ -59,6 +55,6 @@ html:not(.dark) #splash {
 }
 
 @keyframes splash-dot {
-  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.35; }
   40%           { transform: scale(1);   opacity: 1; }
 }

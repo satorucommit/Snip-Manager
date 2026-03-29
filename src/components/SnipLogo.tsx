@@ -17,12 +17,12 @@ export const SnipLogo: React.FC<SnipLogoProps> = ({ size = 32, className = '', a
     >
         <defs>
             <linearGradient id="snip-grad-a" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#8b5cf6" />
-                <stop offset="100%" stopColor="#c026d3" />
+                <stop offset="0%" stopColor="#10b981" />
+                <stop offset="100%" stopColor="#06b6d4" />
             </linearGradient>
             <linearGradient id="snip-grad-b" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#a78bfa" />
-                <stop offset="100%" stopColor="#e879f9" />
+                <stop offset="0%" stopColor="#34d399" />
+                <stop offset="100%" stopColor="#22d3ee" />
             </linearGradient>
         </defs>
 

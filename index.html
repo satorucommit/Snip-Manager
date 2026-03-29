@@ -1,33 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Snip Manager</title>
     <link rel="stylesheet" href="/splash.css" />
-    <script>
-      // Apply persisted theme before first paint — prevents flash of wrong theme
-      (function () {
-        var saved = localStorage.getItem('snip-manager-theme');
-        if (saved === 'dark' || saved === null) {
-          document.documentElement.classList.add('dark');
-        }
-      })();
-    </script>
   </head>
   <body>
-    <!-- Pre-render splash screen — dismissed by React after mount -->
+    <!-- Pre-render splash — dismissed by React after mount -->
     <div id="splash">
       <svg class="splash-logo" width="72" height="72" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="sg1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#8b5cf6"/>
-            <stop offset="100%" stop-color="#c026d3"/>
+            <stop offset="0%" stop-color="#10b981"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
           </linearGradient>
           <linearGradient id="sg2" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#a78bfa"/>
-            <stop offset="100%" stop-color="#e879f9"/>
+            <stop offset="0%" stop-color="#34d399"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
           </linearGradient>
         </defs>
         <rect width="48" height="48" rx="12" fill="url(#sg1)"/>
